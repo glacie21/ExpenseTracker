@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { TransactionType } from "@/types";
 import { DEFAULT_CATEGORY_COLOR } from "@/lib/categoryColors";
+import type { ParseFailure } from "@/lib/apiResponse";
 
 interface DefaultCategoryItem {
   name: string;
@@ -35,12 +36,12 @@ export const DEFAULT_CATEGORIES: DefaultCategoryItem[] = [
 ];
 
 /** Body refers to a category that does not exist or belongs to someone else. */
-export const CATEGORY_NOT_FOUND = {
+export const CATEGORY_NOT_FOUND: Readonly<ParseFailure> = Object.freeze({
   ok: false,
   status: 400,
   message: "Kategori tidak ditemukan atau Anda tidak memiliki akses ke kategori ini.",
-  errors: { categoryId: "Kategori tidak valid" },
-} as const;
+  errors: Object.freeze({ categoryId: "Kategori tidak valid" }),
+});
 
 /**
  * Another category of this user and type whose name matches case-insensitively

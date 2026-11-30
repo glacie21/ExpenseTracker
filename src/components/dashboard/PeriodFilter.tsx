@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PERIOD_PRESETS, PeriodPreset } from "@/lib/dates";
-import { tabClass } from "@/components/ui/fieldStyles";
+import { FIELD_BASE, tabClass } from "@/components/ui/fieldStyles";
 
 interface PeriodFilterProps {
   preset: PeriodPreset;
@@ -15,8 +15,7 @@ interface PeriodFilterProps {
   children: React.ReactNode;
 }
 
-const DATE_INPUT =
-  "mt-1 block h-9 rounded-lg border border-rule bg-surface px-2.5 text-sm text-ink focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none";
+const DATE_INPUT = `mt-1 block h-9 px-2.5 text-sm text-ink ${FIELD_BASE}`;
 
 /**
  * Date-range filter for the dashboard. It sits above everything it scopes;

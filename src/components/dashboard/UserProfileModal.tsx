@@ -19,7 +19,9 @@ const ROW =
 
 /** Profile summary plus the account links that have no slot in the phone tab bar. */
 export function UserProfileModal({ isOpen, onClose, onLogout, user }: UserProfileModalProps) {
-  const joinDate = JOIN_DATE.format(new Date(user.createdAt));
+  // Intl.DateTimeFormat#format throws on an Invalid Date, which would take down the whole shell
+  const created = new Date(user.createdAt);
+  const joinDate = Number.isNaN(created.getTime()) ? "Baru saja" : JOIN_DATE.format(created);
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Akun" maxWidth="sm">

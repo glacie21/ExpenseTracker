@@ -73,12 +73,8 @@ export async function GET(request: NextRequest) {
       );
     }
     if (total > MAX_EXPORT_ROWS) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: `Terlalu banyak transaksi (${total}). Persempit filter hingga maksimal ${MAX_EXPORT_ROWS} baris.`,
-        },
-        { status: 400 }
+      return badRequestResponse(
+        `Terlalu banyak transaksi (${total}). Persempit filter hingga maksimal ${MAX_EXPORT_ROWS} baris.`
       );
     }
 

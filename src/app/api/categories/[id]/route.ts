@@ -9,7 +9,7 @@ import {
   unsupportedCharacterResponse,
 } from "@/lib/dbErrors";
 import { duplicateCategoryResponse, findCategoryNameConflict } from "@/lib/categories";
-import { validationErrorResponse, unauthorizedResponse } from "@/lib/apiResponse";
+import { validationErrorResponse, unauthorizedResponse, badRequestResponse } from "@/lib/apiResponse";
 import { routeId, validateCategoryInput } from "@/lib/validations";
 
 interface RouteParams {
@@ -136,7 +136,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     } else if (category._count.budgets > 0) {
       message = `Kategori "${category.name}" tidak dapat dihapus karena masih memiliki ${category._count.budgets} anggaran. Hapus anggaran tersebut di halaman Budgets terlebih dahulu.`;
     }
-    return NextResponse.json({ success: false, message }, { status: 400 });
+    return badRequestResponse(message);
   } catch (error) {
     console.error("DELETE /api/categories/[id] error:", error);
     return NextResponse.json(

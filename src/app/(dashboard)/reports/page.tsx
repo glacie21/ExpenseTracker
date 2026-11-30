@@ -32,9 +32,7 @@ import { downloadFile, startFileDownload } from "@/lib/download";
 import { REPORT_FORMATS } from "@/lib/reportFormats";
 import { Category, PaginatedTransactions, TransactionType } from "@/types";
 import { CategoryDot } from "@/components/ui/CategoryDot";
-import type { CategoryIncrease, ReportPeriodType } from "@/lib/reports";
-
-type PeriodType = ReportPeriodType;
+import type { CategoryIncrease, ReportPeriodType as PeriodType } from "@/lib/reports";
 
 const PERIOD_TABS: { value: PeriodType; label: string }[] = [
   { value: "week", label: "Mingguan" },
