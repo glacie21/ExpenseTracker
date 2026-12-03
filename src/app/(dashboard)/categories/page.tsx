@@ -83,8 +83,6 @@ export default function CategoriesPage() {
     INCOME: categories.filter((c) => c.type === "INCOME"),
     EXPENSE: categories.filter((c) => c.type === "EXPENSE"),
   };
-  const incomeCategories = byType.INCOME;
-  const expenseCategories = byType.EXPENSE;
 
   const handleOpenAddModal = (type: TransactionType = "EXPENSE") => {
     setEditingCategory(null);
@@ -150,8 +148,8 @@ export default function CategoriesPage() {
 
   const tabs: { value: "ALL" | TransactionType; label: string; count: number }[] = [
     { value: "ALL", label: "Semua", count: categories.length },
-    { value: "INCOME", label: "Pemasukan", count: incomeCategories.length },
-    { value: "EXPENSE", label: "Pengeluaran", count: expenseCategories.length },
+    { value: "INCOME", label: "Pemasukan", count: byType.INCOME.length },
+    { value: "EXPENSE", label: "Pengeluaran", count: byType.EXPENSE.length },
   ];
   const groups = (["INCOME", "EXPENSE"] as const)
     .filter((t) => activeTab === "ALL" || activeTab === t)

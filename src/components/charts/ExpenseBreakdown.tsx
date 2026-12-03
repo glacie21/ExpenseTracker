@@ -6,6 +6,7 @@ import { formatRupiah } from "@/lib/formatters";
 import { formatPercent } from "@/lib/finance";
 import { NEUTRAL_CATEGORY_COLOR } from "./chartTheme";
 import { ChartEmpty } from "@/components/ui/States";
+import { CategoryDot } from "@/components/ui/CategoryDot";
 
 export interface BreakdownItem {
   categoryId: string;
@@ -76,10 +77,7 @@ export function ExpenseBreakdown({ items, maxItems = 8 }: ExpenseBreakdownProps)
           >
             <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
               <span className="inline-flex min-w-0 items-center gap-2 text-ink">
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-lg"
-                  style={{ backgroundColor: item.color || NEUTRAL_CATEGORY_COLOR }}
-                />
+                <CategoryDot color={item.color} size="md" />
                 <span className="truncate">{item.name}</span>
               </span>
               <span className="shrink-0 text-right">

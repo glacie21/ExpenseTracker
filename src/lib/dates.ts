@@ -94,7 +94,7 @@ export function todayLocalISO(): string {
 // Periods (dashboard, reports, budgets)
 //
 // A DateRange is inclusive on both ends and holds calendar days as UTC
-// midnight, like transaction dates. Query with { gte: start, lte: endOfDayUTC(end) }.
+// midnight, like transaction dates. Query with rangeFilter(range).
 // ---------------------------------------------------------------------------
 
 /** Longest custom range accepted (protects chart buckets and queries). */

@@ -3,7 +3,7 @@
 import React from "react";
 import { Category, TransactionType } from "@/types";
 import { Search } from "lucide-react";
-import { FIELD_SM, FILTER_LABEL, tabClass } from "@/components/ui/fieldStyles";
+import { FIELD_SEARCH, FIELD_SM, FILTER_LABEL, tabClass } from "@/components/ui/fieldStyles";
 import { MONTH_NAMES } from "@/lib/dates";
 import { categoryOptionLabel } from "@/lib/formatters";
 
@@ -107,7 +107,7 @@ export function TransactionFilters({
           aria-label="Cari transaksi"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="h-10 w-full rounded-lg border border-rule bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-ink-3 hover:border-ink-3 focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none"
+          className={FIELD_SEARCH}
         />
       </div>
 

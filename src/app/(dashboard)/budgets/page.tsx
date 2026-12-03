@@ -15,6 +15,7 @@ import { MONTH_NAMES, todayLocalISO } from "@/lib/dates";
 import { useExternalNavigationKey } from "@/lib/useExternalNavigationKey";
 import { EmptyBlock, ErrorState } from "@/components/ui/States";
 import { Category } from "@/types";
+import { FIELD_BASE } from "@/components/ui/fieldStyles";
 
 function parseMonthParam(value: string | null): { month: number; year: number } {
   const match = /^(\d{4})-(\d{2})$/.exec(value ?? "");
@@ -133,7 +134,7 @@ function BudgetsView({ writeQuery }: { writeQuery: (pathname: string, query: str
             type="month"
             value={monthParam}
             onChange={(e) => e.target.value && setPeriod(parseMonthParam(e.target.value))}
-            className="ml-2 hidden h-8 rounded-lg border sm:block border-rule bg-surface px-2 text-xs text-ink-2 hover:border-ink-3 focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none"
+            className={`ml-2 hidden h-8 px-2 text-xs text-ink-2 sm:block ${FIELD_BASE}`}
           />
         </div>
         <Button variant="primary" onClick={openCreate} leftIcon={<Plus className="h-4 w-4" />}>
