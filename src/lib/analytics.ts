@@ -57,12 +57,13 @@ export function scopeWhere(scope: AnalyticsScope): Prisma.TransactionWhereInput 
  * plain dates: a JS Date parameter would be sent as timestamptz and shifted by
  * the DB session timezone when compared with the timezone-less "date" column.
  */
-function scopeSql(scope: AnalyticsScope): Prisma.Sql {
-  return Prisma.sql`"userId" = ${scope.userId}
-    AND "date" >= ${toDateOnlyString(scope.range.start)}::date
-    AND "date" < (${toDateOnlyString(scope.range.end)}::date + 1)
-    ${scope.type ? Prisma.sql`AND "type" = ${scope.type}::"TransactionType"` : Prisma.empty}
-    ${scope.categoryId ? Prisma.sql`AND "categoryId" = ${scope.categoryId}` : Prisma.empty}`;
+function scopeSql(scope: AnalyticsScope, alias?: "t"): Prisma.Sql {
+  const p = alias === "t" ? Prisma.raw("t.") : Prisma.empty;
+  return Prisma.sql`${p}"userId" = ${scope.userId}
+    AND ${p}"date" >= ${toDateOnlyString(scope.range.start)}::date
+    AND ${p}"date" < (${toDateOnlyString(scope.range.end)}::date + 1)
+    ${scope.type ? Prisma.sql`AND ${p}"type" = ${scope.type}::"TransactionType"` : Prisma.empty}
+    ${scope.categoryId ? Prisma.sql`AND ${p}"categoryId" = ${scope.categoryId}` : Prisma.empty}`;
 }
 
 /** Whether any transaction in the scope has a fractional amount (sen). */
